@@ -1,0 +1,669 @@
+/* Generelt */
+
+body {
+	background-color: #E4E4E4;
+	height: 100%;
+	margin: 0px;
+	padding: 0px;
+    font-family: arial;
+}
+
+#wrapper {
+	position: relative;
+	width: 1000px;
+	background-color: #FFFFFF;	
+	min-height: 100%;
+	margin: 0px auto 0px auto;
+	/* -webkit-box-shadow: 0px 0px 20px 4px rgba(0,0,0,0.62);
+	-moz-box-shadow: 0px 0px 20px 4px rgba(0,0,0,0.62);
+	box-shadow: 0px 0px 20px 4px rgba(0,0,0,0.62);
+	border: 0px solid #000000;  */
+	border-left: 1px solid #DBDBDB;
+	border-right: 1px solid #DBDBDB;
+}
+
+#header {
+	position: relative;
+	height: 150px;
+	padding: 2px 0px 2px 0px;
+}
+
+#ESF_header {
+	position: relative;
+	margin: 0px;
+	padding: 2px 0px 2px 0px;
+	border-radius: 7px 7px 0px 0px;
+	-moz-border-radius: 7px 7px 0px 0px;
+	-webkit-border-radius: 7px 7px 0px 0px;
+	border: 0px solid #000000;
+}
+
+#underheader {
+	background-color: #045201;
+	position: relative;
+	width: 1000px;
+	margin: 0px 0px 0px 0px;
+	padding: 0px 0px 0px 0px;
+}
+
+#navn {
+	float: left;
+	width: 300px;
+	padding: 0px 0px 0px 10px;
+	margin: 0px 0px 0px 0px;
+	text-decoration: none;  /* Removes the default hyperlink styling. */
+	color: #FFFFFF; /* Text color is white */
+}
+
+#logud {
+	float: right;
+	width: 100px;
+	height: 24px;
+	margin: 0px 0px 0px 0px;
+	border-top: 1px solid #1C7F18; /* slightly lighter shade of green */
+	border-right: 1px solid #023700; /* slightly darker shade of green */
+	border-bottom: 1px solid #023700; /* slightly darker shade of green */
+	border-left: 1px solid #1C7F18; /* slightly lighter shade of green */
+	font: normal bold 14px Arial, Verdana, sans-serif;
+	text-align: center;
+}
+
+#logud a {
+	text-decoration: none;
+	color: #FFFFFF; /* Text color is white */
+	padding: 4px 0px 4px 0px;
+	display: block;
+}
+
+#logud :hover, a:hover { /*  */
+	text-decoration: none;
+	color: #FFFFFF; /* Text color is white */
+	background-color: #0F6C0C; /*  */
+}
+
+#menu {
+	position: relative;
+	width: 100%;
+ 	height: 30px;
+	margin: 0; /* Ensures there is no space between sides of the screen and the menu */
+	background-color: #045201; /* Grundfarve */
+	border-top: 1px solid #1C7F18; 
+	border-bottom: 1px solid #023700;
+	z-index: 99;
+}
+
+.navbar	{
+	height: 30px;
+	padding: 0;
+	margin: 0;
+	position: absolute; /* Ensures that the menu doesn’t affect other elements */
+}
+	
+.navbar li {
+	height: auto;
+	width: 200px;  /* Each menu item is 200px wide */
+	float: left;  /* This lines up the menu items horizontally */
+	text-align: center;  /* All text is placed in the center of the box */
+	list-style: none;  /* Removes the default styling (bullets) for the list */
+	font: normal bold 18px Arial, Verdana, sans-serif;
+	padding: 0;
+	margin: 0;
+	background-color: #045201;
+}
+                        
+.navbar a {							
+	padding: 5px 0px 4px 0px;  /* Adds a padding on the top and bottom so the text appears centered vertically */
+	border-left: 1px solid #1C7F18; /* Creates a border in a slightly lighter shade of green than the background.  Combined with the right border, this creates a nice effect. */
+	border-right: 1px solid #023700; /* Creates a border in a slightly darker shade of green than the background.  Combined with the left border, this creates a nice effect. */
+	text-decoration: none;  /* Removes the default hyperlink styling. */
+	color: #FFFFFF; /* Text color is white */
+	display: block;
+}
+		
+.navbar li:hover, a:hover {
+	background-color: #0F6C0C;
+} 
+
+.navbar li ul {
+	display: none;  /* Hides the drop-down menu */
+	height: auto;									
+	margin: 0; /* Aligns drop-down box underneath the menu item */
+	padding: 0; /* Aligns drop-down box underneath the menu item */			
+}				
+
+.navbar li:hover ul {
+	display: block; /* Displays the drop-down box when the menu item is hovered over */
+	}
+
+.navbar li ul li {
+ 	background-color: #045201;
+ } 
+
+.navbar li ul li a {
+	border-left: 1px solid #1C7F18; 
+	border-right: 1px solid #023700; 
+	border-top: 1px solid #1C7F18; /*Meget lysere end grundfarve*/
+	border-bottom: 1px solid #023700; 
+}
+				
+.navbar li ul li a:hover {
+	background-color: #0F6C0C;
+}
+
+#content {
+	position: relative;
+	padding: 10px 10px 0px 10px;
+}
+
+#footer {
+	position: relative;
+	width: 1000px;
+	height: 90px;
+	margin: 0px;
+	bottom: 0px;
+	left: 0px;
+	padding-top: 5px;
+	padding-bottom: 10px;
+	color: #FFFFFF;
+	background-color: #045201;
+	margin-bottom: 0px;
+	
+	/* border-top: 1px solid #0F6C0C; /* slightly lighter shade of green */
+	/* border-right: 1px solid #024000; /* slightly darker shade of green */
+	/* border-bottom: 1px solid #024000;
+	/* border-left: 1px solid #0F6C0C; /* slightly lighter shade of green */
+}
+
+#footer1 {
+	float: left;
+	width: 332px;
+	text-align: center;
+}
+
+#footer2 {
+	float: left;
+	width: 334px;
+	text-align: center;
+}
+
+#footer3 {
+	float: left;
+	width: 332px;
+	text-align: center;
+}
+
+	/* Pop up meddelelser */
+	
+	#fejlmeddelelse {
+		width: auto;
+		padding: 5px;
+		margin: 0px;
+		background-color: #FF3F3F;
+		text-align: center;
+		border-radius: 7px 7px 7px 7px;
+		-moz-border-radius: 7px 7px 7px 7px;
+		-webkit-border-radius: 7px 7px 7px 7px;
+		border: 0px solid #000000;
+	}
+	
+	#succesmeddelelse {
+		width: auto;
+		padding: 5px;
+		margin: 0px;
+		background-color: #3FFF3F;
+		text-align: center;
+		border-radius: 7px 7px 7px 7px;
+		-moz-border-radius: 7px 7px 7px 7px;
+		-webkit-border-radius: 7px 7px 7px 7px;
+		border: 0px solid #000000;
+	}
+	
+	
+	/* Streger */
+	
+	#tykstreg {
+		width: auto;
+		height: 0px;
+		background-color: #045201;
+	}
+	
+	#tyndstreg {
+		width: auto;
+		height: 2px;
+		background-color: #045201;
+	}
+
+
+	/* Side-bokse */
+	
+	#venstre {
+		float: left;
+		margin: 0px;
+		padding: 0px;
+		width: 200px;
+	}
+	
+	#hoejre {
+		float: left;
+		margin: 0px;
+		padding: 0px;
+		width: 200px;
+	}
+	
+	
+/* Forside */
+
+#nyheder {
+	float: left;
+	width: 520px;
+	margin: 0px 10px 0px 10px;
+	padding: 0px 20px 0px 20px;
+}
+
+#nyheder a {
+	text-decoration: none;
+	color: #045201;
+	background-color: #FFFFFF;
+	font-size: 13px;
+	font-family: Arial, Verdana, sans-serif;
+}
+
+#nyheder a:hover {
+	text-decoration: underline;
+	color: #045201;
+	background-color: #FFFFFF;
+}
+
+	/* Oprettelse af nyhed */
+	
+	#opretnyhed {
+		width: auto;
+		height: auto;
+		margin: 0px 0px 20px 0px;
+		padding: 10px 20px 10px 20px;
+		font: normal bold 16px/1.2em Arial, Verdana, sans-serif;
+		border-radius: 7px 7px 7px 7px;
+		-moz-border-radius: 7px 7px 7px 7px;
+		-webkit-border-radius: 7px 7px 7px 7px;
+		border: 1px solid #1C7F18;
+	}
+	
+	#nyhedsoverskrift {
+		width: 474px;
+	}
+	
+	#skrivnyhed {
+		width: 474px;
+		height: 200px;
+		font-family: Arial, Verdana, sans-serif;
+	}
+	
+	#submitnyhed {
+		width: auto;
+		height: 30px;
+		background-color: #045201;
+		margin: 0px 0px 0px 0px;
+		border-top: 1px solid #0F6C0C;
+		border-right: 1px solid #023700;
+		border-bottom: 1px solid #023700;
+		border-left: 1px solid #0F6C0C;
+		color: #FFFFFF;
+		font: normal bold 14px/1.2em Arial, Verdana, sans-serif; 
+	}
+	
+	
+	/* Visning af nyheder */
+	
+	#nyhed {
+		width:500px;
+		padding: 10px;
+		font-family: Arial, Verdana, sans-serif;
+	}
+	
+	#skrevetaf {
+		float: left;
+		width: 200px;
+		margin: 0px 0px 0px 0px;
+		font-family: Arial, Verdana, sans-serif;
+		font-size: 13px;
+		line-height: 18px;
+	}
+	
+	#dato {
+		float: left;
+		width: 200px;
+		margin: 0px 0px 0px 100px;
+		text-align: right;
+		font-family: Arial, Verdana, sans-serif;
+		font-size: 13px;
+		line-height: 18px;
+	}
+	
+	#overskrift {
+		width: 500px;
+		margin: 10px 0px 10px 0px;
+		font-family: Arial, Verdana, sans-serif;
+	}
+	
+	#nyhedstekst {
+		width: 500px;
+		font-family: Arial, Verdana, sans-serif;
+	}
+
+#fakta {
+	width: auto;
+	margin: 0px 0px 10px 0px;
+	padding: 10px 15px 10px 15px;
+	border-radius: 7px 7px 7px 7px;
+	-moz-border-radius: 7px 7px 7px 7px;
+	-webkit-border-radius: 7px 7px 7px 7px;
+	border: 0px solid #000000;
+	background-color: #BDF4B8;
+}
+
+#fakta a {
+	text-decoration: none;
+	color: #045201;
+	background-color: #BDF4B8;
+	font-size: 13px;
+	font-family: Arial, Verdana, sans-serif;
+}
+
+#fakta a:hover {
+	text-decoration: underline;
+	color: #045201;
+	background-color: #BDF4B8;
+}
+
+
+/* Aktiviteter */
+
+#pistolskydning {
+	float: left;
+	width: 480px;
+	margin: 10px 10px 10px 0px; 
+	border: 0px solid #000000;
+}
+
+#riffelskydning {
+	float: right;
+	width: 480px;
+	margin: 10px 0px 10px 10px;
+	border: 0px solid #000000;
+}
+
+
+/* Riffelskydning */
+
+
+
+/* Pistolskydning */
+
+
+
+/* Andre aktiviteter */
+
+
+
+/* Om os */
+
+
+
+/* Klubbens historie */
+
+
+
+/* Her finder du os */
+
+#hoveddel {
+	position: relative;
+	float: left;
+	width: 650px;
+	margin: 10px auto 20px auto;
+	padding: 0px 20px 0px 20px;
+}
+
+
+/* Kontakt os */
+
+#submitkontakt {
+	width: auto;
+	height: 30px;
+	background-color: #045201;
+	margin: 0px 0px 0px 50px;
+	border-top: 1px solid #0F6C0C;
+	border-right: 1px solid #023700;
+	border-bottom: 1px solid #023700;
+	border-left: 1px solid #0F6C0C;
+	color: #FFFFFF;
+	font: normal bold 14px/1.2em Arial, Verdana, sans-serif; 
+}
+
+/* Vedtægter */
+
+
+
+/* Priser */
+
+#pristabel {
+	border: 1px solid #1C7F18;
+	border-spacing: 0px;
+	border-radius: 7px 7px 7px 7px;
+	font: 14px/1.2em Arial, Verdana, sans-serif;
+	width: 100%;
+}
+/*
+#pristabel tr td:first-child {
+	border-right: 1px solid #1C7F18;
+}
+
+#pristabel tr td:last-child {
+	border-left: 1px solid #1C7F18;
+}
+*/
+#pristabel tr td {
+	/*border-bottom: 1px solid #1C7F18;*/
+	padding: 5px 5px 5px 5px;
+}
+/*
+#pristabel tr:last-child td {
+	border-bottom: 0px solid #1C7F18;
+}
+*/
+#pristabel tr:first-child {
+	font: bold 14px/1.2em Arial, Verdana, sans-serif;
+}
+
+/* Links */
+
+
+
+/* Log ind */
+
+#logind {
+	position: relative;
+	margin: 100px auto auto auto;
+	width: 500px;
+	-webkit-box-shadow: 0px 0px 20px 4px rgba(0,0,0,0.62);
+	-moz-box-shadow: 0px 0px 20px 4px rgba(0,0,0,0.62);
+	box-shadow: 0px 0px 20px 4px rgba(0,0,0,0.62);
+	border-radius: 7px 7px 7px 7px;
+	-moz-border-radius: 7px 7px 7px 7px;
+	-webkit-border-radius: 7px 7px 7px 7px;
+	border: 0px solid #000000;
+}
+
+#logindheader {
+	position: relative;
+	width: 500px;
+	height: 75px;
+}
+
+#logindESF_header {
+	position: relative;
+	width: 500px;
+	height: 75px;
+	margin: 0px;
+	border-radius: 7px 7px 0px 0px;
+	-moz-border-radius: 7px 7px 0px 0px;
+	-webkit-border-radius: 7px 7px 0px 0px;
+	border: 0px solid #000000;
+}
+
+#top {
+	position: relative;
+	padding: 10px;
+	margin: 0px;
+	width: auto;
+	background-color: #045201;
+}
+
+#top1 {
+	float: left;
+	width: 55px;
+	height: 50px;
+	padding-left: 15px;
+	background-color: #FF3F3F;
+}
+
+#top2 {
+	float: left;
+	width: 420px;
+	height: 50px;
+	padding-right: 10px;
+	background-color: #FF3F3F;
+}
+
+#logindcontent {
+	position: relative;
+	width: 350px;
+	background-color: #045201;
+	padding: 10px 0px 15px 150px;
+	color: #FFFFFF;
+}
+
+#brugernavnogpassword {
+	width: 200px;
+	height: 20px;
+}
+
+#submitlogind {
+	width: 100px;
+	height: 30px;
+	background-color: #045201;
+	margin: 0px 0px 0px 50px;
+	border-top: 1px solid #0F6C0C;
+	border-right: 1px solid #023700;
+	border-bottom: 1px solid #023700;
+	border-left: 1px solid #0F6C0C;
+	color: #FFFFFF;
+	font: normal bold 14px/1.2em Arial, Verdana, sans-serif; 
+}
+
+#bund {
+	position: relative;
+	height: 50px;
+	background-color: #045201;
+	border-radius: 0px 0px 7px 7px;
+	-moz-border-radius: 0px 0px 7px 7px;
+	-webkit-border-radius: 0px 0px 7px 7px;
+	border: 0px solid #000000;
+	color: #FFFFFF;
+}
+
+#bund1 {
+	float: left;
+	width: 55px;
+	height: 50px;
+	padding-left: 15px;
+	background-color: #045201;
+	border-radius: 0px 0px 0px 7px;
+	-moz-border-radius: 0px 0px 0px 7px;
+	-webkit-border-radius: 0px 0px 0px 7px;
+	border: 0px solid #000000;
+}
+
+#bund2 {
+	float: left;
+	width: 420px;
+	height: 50px;
+	padding-right: 10px;
+	background-color: #045201;
+	border-radius: 0px 0px 7px 0px;
+	-moz-border-radius: 0px 0px 7px 0px;
+	-webkit-border-radius: 0px 0px 7px 0px;
+	border: 0px solid #000000;
+	text
+}
+
+
+/* Registrering */
+
+#submitregistrer {
+	width: 100px;
+	height: 30px;
+	background-color: #045201;
+	margin: 0px 0px 0px 50px;
+	border-top: 1px solid #0F6C0C;
+	border-right: 1px solid #023700;
+	border-bottom: 1px solid #023700;
+	border-left: 1px solid #0F6C0C;
+	color: #FFFFFF;
+	font: normal bold 14px/1.2em Arial, Verdana, sans-serif; 
+}
+
+
+/* Tekst */
+
+h1 {
+	font: normal bold 30px Arial, Verdana, sans-serif;
+	margin-top: 4px;
+	margin-bottom: 0px;
+}
+
+h2 {
+	font: normal bold 20px Arial, Verdana, sans-serif; 
+	margin-top: 4px;
+	margin-bottom: 4px;
+}
+
+h3 {
+	font: normal bold 18px Arial, Verdana, sans-serif; 
+}
+
+h4 {
+	font: normal bold 16px Arial, Verdana, sans-serif; 
+	margin-top: 4px;
+	margin-bottom: 4px;
+}
+
+h5 {
+	font: normal bold 14px Arial, Verdana, sans-serif; 
+	margin-top: 4px;
+	margin-bottom: 4px;
+}
+
+h6 {
+	font: normal bold 22px Arial, Verdana, sans-serif; 
+	margin-top: 4px;
+	margin-bottom: 4px;
+	text-align: center;
+}
+
+p  {
+	font-size: 13px;
+	font-family: Arial, Verdana, sans-serif;
+	line-height: 18px;
+	margin-top: 4px;
+	margin-bottom: 4px;
+}
+
+ul {
+	margin: 0px;
+}
+
+li {
+	font-family: Arial, Verdana, sans-serif;
+	margin-top: 3px;
+	margin-bottom: 3px;
+}
