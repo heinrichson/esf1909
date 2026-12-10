@@ -13,6 +13,8 @@ const calendar = new FullCalendar.Calendar(document.getElementById('calendar'), 
   initialView: window.innerWidth < 700 ? 'listMonth' : 'dayGridMonth',
   headerToolbar: { left: 'prev,next today', center: 'title', right: 'dayGridMonth,listMonth' },
   height: 'auto',
+  eventDisplay: 'block',
+  eventTimeFormat: { hour: '2-digit', minute: '2-digit' },
   events(info, success, failure) {
     api(`/api/events?from=${info.startStr.slice(0, 10)}&to=${info.endStr.slice(0, 10)}`)
       .then((rows) => success(rows.map((e) => ({
