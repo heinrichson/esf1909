@@ -265,3 +265,10 @@ address { font-style: normal; margin-bottom: 1.25rem; line-height: 1.7; }
 .price .amount span { font-size: 1rem; font-weight: 500; color: var(--muted); margin-left: .3rem; letter-spacing: 0; }
 .price p:last-child { margin-bottom: 0; color: var(--muted); }
 .price.featured { border: 2px solid var(--green-light); }
+
+/* ---------- Links ---------- */
+.links { display: grid; gap: .5rem; }
+.ext-link { display: grid; gap: .1rem; padding: .7rem .9rem; border-radius: var(--radius-sm); background: var(--bg); text-decoration: none; color: var(--text); transition: background .15s; }
+.ext-link:hover { background: var(--green-pale); }
+.ext-link strong::after { content: " ↗"; color: var(--green-mid); font-weight: 600; }
+.ext-link span { color: var(--muted); font-size: .88rem; }
