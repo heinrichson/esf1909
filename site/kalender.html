@@ -9,17 +9,24 @@
   <script src="https://cdn.jsdelivr.net/npm/@fullcalendar/core@6.1.15/locales/da.global.min.js"></script>
 </head>
 <body>
-  <header class="header"><div class="wrap"><a href="/"><img src="/img/ESF_header.png" alt="Espergærde Skytteforening – stiftet 1909" width="1000" height="150"></a></div></header>
-  <nav aria-label="Hovedmenu">
-    <ul>
-      <li><a href="/">Forside</a></li>
-      <li><a href="/kalender" aria-current="page">Kalender</a></li>
-      <li><a href="/kontakt">Kontakt</a></li>
-    </ul>
-  </nav>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="/"><img src="/img/ESF_header.png" alt="Espergærde Skytteforening – stiftet 1909" width="1000" height="150"></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">☰ Menu</button>
+      <nav id="menu" aria-label="Hovedmenu"><ul>
+        <li><a href="/">Forside</a></li>
+        <li><a href="/kalender" aria-current="page">Kalender</a></li>
+        <li><a href="/galleri">Galleri</a></li>
+        <li><a href="/kontakt">Kontakt</a></li>
+      </ul></nav>
+    </div>
+  </header>
   <main class="wrap">
-    <section class="card">
+    <div class="page-head">
       <h1>Kalender</h1>
+      <p>Træning, stævner og arrangementer. Klik på et arrangement for at se detaljer.</p>
+    </div>
+    <section class="card">
       <div id="calendar"></div>
     </section>
   </main>
@@ -31,6 +38,12 @@
     <form method="dialog"><button>Luk</button></form>
   </dialog>
   <script type="module" src="/js/kalender.js"></script>
-  <footer>Espergærde Skytteforening · Mørdrupskolen, Espergærde · <a href="/admin/">Admin</a></footer>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© Espergærde Skytteforening · Stiftet 1909</span>
+      <span>Mørdrupskolen, Espergærde · <a href="/kontakt">Kontakt</a> · <a href="/admin/">Admin</a></span>
+    </div>
+  </footer>
+  <script src="/js/nav.js" defer></script>
 </body>
 </html>

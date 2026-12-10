@@ -8,33 +8,57 @@
 
 </head>
 <body>
-  <header class="header"><div class="wrap"><a href="/"><img src="/img/ESF_header.png" alt="Espergærde Skytteforening – stiftet 1909" width="1000" height="150"></a></div></header>
-  <nav aria-label="Hovedmenu">
-    <ul>
-      <li><a href="/" aria-current="page">Forside</a></li>
-      <li><a href="/kalender">Kalender</a></li>
-      <li><a href="/kontakt">Kontakt</a></li>
-    </ul>
-  </nav>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="/"><img src="/img/ESF_header.png" alt="Espergærde Skytteforening – stiftet 1909" width="1000" height="150"></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">☰ Menu</button>
+      <nav id="menu" aria-label="Hovedmenu"><ul>
+        <li><a href="/" aria-current="page">Forside</a></li>
+        <li><a href="/kalender">Kalender</a></li>
+        <li><a href="/galleri">Galleri</a></li>
+        <li><a href="/kontakt">Kontakt</a></li>
+      </ul></nav>
+    </div>
+  </header>
+  <section class="hero">
+    <div class="wrap">
+      <h1>Skydning for alle – siden 1909</h1>
+      <p>Riffel- og pistolskydning for juniorer og seniorer i kælderen på Mørdrupskolen i Espergærde. Kom og prøv – vi hjælper dig godt i gang.</p>
+      <div class="actions">
+        <a class="btn" href="/kalender">Se kalenderen</a>
+        <a class="btn ghost" href="/kontakt">Kontakt os</a>
+      </div>
+    </div>
+  </section>
   <main class="wrap grid">
     <section class="card">
       <h2>Nyheder</h2>
       <div id="news"><p class="meta">Henter nyheder…</p></div>
     </section>
-    <aside>
+    <aside class="stack">
       <section class="card">
         <h2>Træningstider</h2>
-        <p><strong>Pistol:</strong> onsdag kl. 19:00<br><strong>Riffel, seniorer:</strong> tirsdag kl. 19:00<br><strong>Riffel, juniorer:</strong> torsdag kl. 19:00</p>
+        <ul class="times">
+          <li><strong>Pistol</strong><span>Onsdag kl. 19:00</span></li>
+          <li><strong>Riffel, seniorer</strong><span>Tirsdag kl. 19:00</span></li>
+          <li><strong>Riffel, juniorer</strong><span>Torsdag kl. 19:00</span></li>
+        </ul>
         <p class="meta">I kælderen på Mørdrupskolen i Espergærde. Der kan forekomme undtagelser i ferier.</p>
       </section>
-      <section class="card" style="margin-top:1.5rem">
+      <section class="card">
         <h2>Kommende arrangementer</h2>
         <div id="events"><p class="meta">Henter kalender…</p></div>
-        <p><a href="/kalender">Se hele kalenderen →</a></p>
+        <a class="link-arrow" href="/kalender">Se hele kalenderen →</a>
       </section>
     </aside>
   </main>
   <script type="module" src="/js/forside.js"></script>
-  <footer>Espergærde Skytteforening · Mørdrupskolen, Espergærde · <a href="/admin/">Admin</a></footer>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© Espergærde Skytteforening · Stiftet 1909</span>
+      <span>Mørdrupskolen, Espergærde · <a href="/kontakt">Kontakt</a> · <a href="/admin/">Admin</a></span>
+    </div>
+  </footer>
+  <script src="/js/nav.js" defer></script>
 </body>
 </html>

@@ -8,15 +8,18 @@
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-  <header class="header"><div class="wrap"><a href="/"><img src="/img/ESF_header.png" alt="Espergærde Skytteforening – stiftet 1909" width="1000" height="150"></a></div></header>
-  <nav aria-label="Hovedmenu">
-    <ul>
-      <li><a href="/">Forside</a></li>
-      <li><a href="/kalender">Kalender</a></li>
-      <li><a href="/kontakt">Kontakt</a></li>
-      <li><a href="/admin/" aria-current="page">Admin</a></li>
-    </ul>
-  </nav>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="/"><img src="/img/ESF_header.png" alt="Espergærde Skytteforening – stiftet 1909" width="1000" height="150"></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">☰ Menu</button>
+      <nav id="menu" aria-label="Hovedmenu"><ul>
+        <li><a href="/">Forside</a></li>
+        <li><a href="/kalender">Kalender</a></li>
+        <li><a href="/galleri">Galleri</a></li>
+        <li><a href="/kontakt">Kontakt</a></li>
+      </ul></nav>
+    </div>
+  </header>
 
   <main class="wrap">
     <!-- Login -->
@@ -92,5 +95,12 @@
     </section>
   </main>
   <script type="module" src="/js/admin.js"></script>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© Espergærde Skytteforening · Stiftet 1909</span>
+      <span>Mørdrupskolen, Espergærde · <a href="/kontakt">Kontakt</a> · <a href="/admin/">Admin</a></span>
+    </div>
+  </footer>
+  <script src="/js/nav.js" defer></script>
 </body>
 </html>

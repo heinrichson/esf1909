@@ -12,6 +12,19 @@ New website for Espergærde Skytteforening, hosted on Cloudflare Pages.
 
 ![Arkitektur](docs/arkitektur.svg)
 
+## Photo gallery
+
+Put photos in `site/img/galleri/` and list them in `site/img/galleri/galleri.json`:
+
+```json
+[
+  { "fil": "skydesportens-dag.jpg", "tekst": "Skydesportens Dag 2025" },
+  { "fil": "juleskydning.jpg", "tekst": "Juleskydning" }
+]
+```
+
+Commit and push (or deploy), and `/galleri` shows them as a grid with a lightbox. Scale photos to about 2000 px wide first (max 25 MiB per file). While the list is empty, the page shows "Billederne kommer snart".
+
 ## Contact form
 
 Messages are saved in D1 and shown under **Beskeder** in the admin area. Email to `CONTACT_TO` (in `wrangler.jsonc`) is switched on once esf1909.dk's DNS is on Cloudflare (Cloudflare Email Service).
