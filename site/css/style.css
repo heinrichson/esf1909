@@ -42,10 +42,9 @@ main.wrap { padding-top: 2rem; padding-bottom: 4rem; }
 /* ---------- Header ---------- */
 .site-header {
   position: sticky; top: 0; z-index: 50;
-  background: rgb(255 255 255 / .9);
-  backdrop-filter: saturate(180%) blur(12px);
-  -webkit-backdrop-filter: saturate(180%) blur(12px);
+  background: #fff; /* solid: the logo PNG has a white background */
   border-bottom: 1px solid var(--line);
+  box-shadow: 0 1px 8px rgb(16 24 16 / .04);
 }
 .site-header .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 72px; }
 .brand img { display: block; width: clamp(220px, 32vw, 340px); height: auto; }
@@ -244,3 +243,14 @@ tr.handled td { color: var(--muted); }
 .cat-label { display: block; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
 /* Holidays: muted, dashed look in the month view */
 #calendar .cat-ferie { --fc-event-text-color: #fff; opacity: .85; background-image: repeating-linear-gradient(135deg, transparent 0 6px, rgb(255 255 255 / .18) 6px 12px); }
+
+/* ---------- Find os ---------- */
+.step { position: relative; margin: 0; padding: 0; overflow: hidden; }
+.step img { display: block; width: 100%; height: auto; aspect-ratio: 650 / 400; object-fit: cover; }
+.step figcaption { padding: 1rem 1.25rem 1.15rem 3.6rem; }
+.step-no {
+  position: absolute; left: 1.1rem; bottom: 1rem; width: 1.8rem; height: 1.8rem; border-radius: 50%;
+  display: grid; place-items: center; background: var(--green); color: #fff; font-weight: 700; font-size: .9rem;
+}
+address { font-style: normal; margin-bottom: 1.25rem; line-height: 1.7; }
+@media (min-width: 861px) { .sticky { position: sticky; top: 96px; } }
