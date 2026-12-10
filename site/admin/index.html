@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Admin – Espergærde Skytteforening</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="header"><div class="wrap"><a href="/"><img src="/img/ESF_header.png" alt="Espergærde Skytteforening – stiftet 1909" width="1000" height="150"></a></div></header>
+  <nav aria-label="Hovedmenu">
+    <ul>
+      <li><a href="/">Forside</a></li>
+      <li><a href="/kalender">Kalender</a></li>
+      <li><a href="/kontakt">Kontakt</a></li>
+      <li><a href="/admin/" aria-current="page">Admin</a></li>
+    </ul>
+  </nav>
+
+  <main class="wrap">
+    <!-- Login -->
+    <section id="login" class="card hidden" style="max-width:420px">
+      <h1>Log ind</h1>
+      <form id="login-form">
+        <label>Adgangskode<input type="password" name="password" required autocomplete="current-password"></label>
+        <button type="submit">Log ind</button>
+        <div id="login-status" class="hidden" role="status"></div>
+      </form>
+    </section>
+
+    <!-- Admin -->
+    <section id="admin" class="card hidden">
+      <div class="toolbar">
+        <h1 style="margin:0">Administration</h1>
+        <button id="logout" class="secondary small">Log ud</button>
+      </div>
+      <div class="tabs" role="tablist">
+        <button role="tab" data-tab="news" aria-selected="true">Nyheder</button>
+        <button role="tab" data-tab="events" aria-selected="false">Kalender</button>
+        <button role="tab" data-tab="messages" aria-selected="false">Beskeder <span id="msg-count"></span></button>
+      </div>
+
+      <!-- News -->
+      <div data-panel="news">
+        <form id="news-form" class="card" style="margin-bottom:1.25rem">
+          <h3 style="margin:0" id="news-form-title">Ny nyhed</h3>
+          <input type="hidden" name="id">
+          <label>Overskrift *<input name="title" required maxlength="200"></label>
+          <label>Tekst *<textarea name="body" required maxlength="20000"></textarea></label>
+          <div class="row">
+            <label>Skrevet af<input name="author" maxlength="100"></label>
+            <label>Dato *<input name="published_at" type="date" required></label>
+          </div>
+          <div style="display:flex;gap:.5rem">
+            <button type="submit">Gem</button>
+            <button type="button" class="secondary" id="news-cancel">Annuller</button>
+          </div>
+          <div class="status hidden" role="status"></div>
+        </form>
+        <table><thead><tr><th>Dato</th><th>Overskrift</th><th></th></tr></thead><tbody id="news-list"></tbody></table>
+      </div>
+
+      <!-- Events -->
+      <div data-panel="events" class="hidden">
+        <form id="event-form" class="card" style="margin-bottom:1.25rem">
+          <h3 style="margin:0" id="event-form-title">Nyt arrangement</h3>
+          <input type="hidden" name="id">
+          <label>Titel *<input name="title" required maxlength="200"></label>
+          <label class="check"><input type="checkbox" name="all_day"> Hele dagen</label>
+          <div class="row">
+            <label>Start *<input name="start" type="datetime-local" required></label>
+            <label>Slut<input name="end" type="datetime-local"></label>
+          </div>
+          <label>Sted<input name="location" maxlength="200"></label>
+          <label>Beskrivelse<textarea name="description" maxlength="5000"></textarea></label>
+          <div style="display:flex;gap:.5rem">
+            <button type="submit">Gem</button>
+            <button type="button" class="secondary" id="event-cancel">Annuller</button>
+          </div>
+          <div class="status hidden" role="status"></div>
+        </form>
+        <label class="check" style="margin-bottom:.5rem"><input type="checkbox" id="show-past"> Vis tidligere arrangementer</label>
+        <table><thead><tr><th>Tid</th><th>Titel</th><th></th></tr></thead><tbody id="event-list"></tbody></table>
+      </div>
+
+      <!-- Messages -->
+      <div data-panel="messages" class="hidden">
+        <p class="meta">Beskeder fra kontaktformularen. (E-mail-afsendelse slås til senere.)</p>
+        <table><thead><tr><th>Modtaget</th><th>Fra</th><th>Besked</th><th></th></tr></thead><tbody id="msg-list"></tbody></table>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/js/admin.js"></script>
+</body>
+</html>

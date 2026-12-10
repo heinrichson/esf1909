@@ -2,5 +2,17 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "esf1909",
   "compatibility_date": "2026-12-08",
-  "pages_build_output_dir": "site"
+  "pages_build_output_dir": "site",
+  "vars": {
+    "CONTACT_TO": "soeren@heinrichson.dk",
+    "TURNSTILE_SITE_KEY": "0x4AAAAAAGp6-q2Ah5Zjk6dp"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "esf1909-db",
+      "database_id": "0ebd7f14-3640-4729-8370-7eae4860296e",
+      "migrations_dir": "migrations"
+    }
+  ]
 }

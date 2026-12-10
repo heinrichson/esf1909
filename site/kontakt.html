@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kontakt – Espergærde Skytteforening</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" defer></script>
+</head>
+<body>
+  <header class="header"><div class="wrap"><a href="/"><img src="/img/ESF_header.png" alt="Espergærde Skytteforening – stiftet 1909" width="1000" height="150"></a></div></header>
+  <nav aria-label="Hovedmenu">
+    <ul>
+      <li><a href="/">Forside</a></li>
+      <li><a href="/kalender">Kalender</a></li>
+      <li><a href="/kontakt" aria-current="page">Kontakt</a></li>
+    </ul>
+  </nav>
+  <main class="wrap">
+    <section class="card" style="max-width:640px">
+      <h1>Kontakt os</h1>
+      <p>Har du spørgsmål om foreningen, træning eller medlemskab? Skriv til os, så vender vi tilbage hurtigst muligt.</p>
+      <form id="contact-form" novalidate>
+        <div class="row">
+          <label>Navn *<input name="name" required maxlength="100" autocomplete="name"></label>
+          <label>Telefon<input name="phone" type="tel" maxlength="30" autocomplete="tel"></label>
+        </div>
+        <label>E-mail *<input name="email" type="email" required maxlength="200" autocomplete="email"></label>
+        <label>Besked *<textarea name="message" required maxlength="5000"></textarea></label>
+        <div id="turnstile"></div>
+        <button type="submit">Send besked</button>
+        <div id="contact-status" class="hidden" role="status"></div>
+      </form>
+    </section>
+  </main>
+  <script type="module" src="/js/kontakt.js"></script>
+  <footer>Espergærde Skytteforening · Mørdrupskolen, Espergærde · <a href="/admin/">Admin</a></footer>
+</body>
+</html>

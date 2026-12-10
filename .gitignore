@@ -6,3 +6,4 @@ node_modules/
 # derived from mirror/ — not needed in git
 esf1909-backup-*.zip
 wget.log
+.dev.vars

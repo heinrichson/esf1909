@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kalender – Espergærde Skytteforening</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@fullcalendar/core@6.1.15/locales/da.global.min.js"></script>
+</head>
+<body>
+  <header class="header"><div class="wrap"><a href="/"><img src="/img/ESF_header.png" alt="Espergærde Skytteforening – stiftet 1909" width="1000" height="150"></a></div></header>
+  <nav aria-label="Hovedmenu">
+    <ul>
+      <li><a href="/">Forside</a></li>
+      <li><a href="/kalender" aria-current="page">Kalender</a></li>
+      <li><a href="/kontakt">Kontakt</a></li>
+    </ul>
+  </nav>
+  <main class="wrap">
+    <section class="card">
+      <h1>Kalender</h1>
+      <div id="calendar"></div>
+    </section>
+  </main>
+  <dialog id="event-dialog">
+    <h2 id="ev-title"></h2>
+    <p class="meta" id="ev-time"></p>
+    <p id="ev-location"></p>
+    <p id="ev-desc" style="white-space:pre-line"></p>
+    <form method="dialog"><button>Luk</button></form>
+  </dialog>
+  <script type="module" src="/js/kalender.js"></script>
+  <footer>Espergærde Skytteforening · Mørdrupskolen, Espergærde · <a href="/admin/">Admin</a></footer>
+</body>
+</html>
