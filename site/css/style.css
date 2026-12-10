@@ -121,7 +121,8 @@ main.wrap { padding-top: 2rem; padding-bottom: 4rem; }
 .news-item { padding: 1.25rem 0; border-top: 1px solid var(--line); }
 .news-item:first-of-type { border-top: 0; padding-top: .25rem; }
 .news-item h3 { font-size: 1.2rem; margin-bottom: .2rem; }
-.news-item .body { white-space: pre-line; margin-top: .6rem; }
+.news-item .body { white-space: pre-line; margin-top: .6rem; overflow-wrap: anywhere; }
+.news-more { margin-top: .5rem; }
 
 /* Training times */
 .times { list-style: none; margin: 0 0 .75rem; padding: 0; display: grid; gap: .5rem; }
