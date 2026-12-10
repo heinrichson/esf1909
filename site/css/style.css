@@ -102,8 +102,8 @@ tr.handled td { color: var(--muted); }
 .msg-text { white-space: pre-line; }
 .toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; gap: 1rem; }
 /* Let event text wrap instead of being cut off in the month view */
-#calendar .fc-daygrid-event { white-space: normal; align-items: flex-start; }
-#calendar .fc-daygrid-event .fc-event-title,
-#calendar .fc-daygrid-event .fc-event-time { white-space: normal; overflow: visible; overflow-wrap: anywhere; }
-#calendar .fc-daygrid-block-event .fc-event-time { font-weight: 600; }
+#calendar .fc-daygrid-event .fc-event-main-frame { flex-direction: column; align-items: flex-start; }
+#calendar .fc-daygrid-event .fc-event-time { white-space: nowrap; font-weight: 600; overflow: visible; margin: 0; }
+#calendar .fc-daygrid-event .fc-event-title-container,
+#calendar .fc-daygrid-event .fc-event-title { white-space: normal; overflow: visible; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
 #calendar .fc-event { cursor: pointer; }
