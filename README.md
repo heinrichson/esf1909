@@ -53,13 +53,15 @@ npx wrangler pages dev
 
 Every push to `main` deploys automatically via GitHub Actions (`.github/workflows/deploy.yml`, which needs the repo secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`). Pages secrets: `ADMIN_PASSWORD`, `SESSION_SECRET`, `TURNSTILE_SECRET_KEY`.
 
-Manual deploy:
+Manual deploy (builds `dist/` with only the approved gallery photos):
 
 Put `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` in `.env` (never committed), then:
 
 ```sh
 npx wrangler d1 migrations apply esf1909-db --remote
-npx wrangler pages deploy --branch main
+scripts/build.sh && (cd dist && npx wrangler pages deploy --branch main)
 ```
+
+The GitHub Action is disabled for now: the gallery photos aren't in git, so a deploy from GitHub would publish an empty gallery.
 
 DNS for esf1909.dk is at one.com: `v2` CNAME → `esf1909.pages.dev`.
