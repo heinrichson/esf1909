@@ -254,3 +254,14 @@ tr.handled td { color: var(--muted); }
 }
 address { font-style: normal; margin-bottom: 1.25rem; line-height: 1.7; }
 @media (min-width: 861px) { .sticky { position: sticky; top: 96px; } }
+
+/* ---------- Priser ---------- */
+.prices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+@media (max-width: 860px) { .prices { grid-template-columns: 1fr; } }
+.price { display: flex; flex-direction: column; }
+.price > h2:first-child::before { display: none; }
+.price h2 { color: var(--muted); font-size: 1rem; text-transform: uppercase; letter-spacing: .06em; margin-bottom: .25rem; }
+.price .amount { font-size: 2.4rem; font-weight: 700; color: var(--green-dark); letter-spacing: -.02em; margin: 0 0 .75rem; line-height: 1.1; }
+.price .amount span { font-size: 1rem; font-weight: 500; color: var(--muted); margin-left: .3rem; letter-spacing: 0; }
+.price p:last-child { margin-bottom: 0; color: var(--muted); }
+.price.featured { border: 2px solid var(--green-light); }
