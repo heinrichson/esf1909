@@ -30,7 +30,7 @@ It resizes with macOS `sips`, skips photos already imported and keeps existing c
 
 **Sharing:** every photo has its own address, `/galleri/<id>`. `functions/galleri/[id].js` serves it with Open Graph/Twitter tags for that photo, so links shared on Facebook or Messenger show the photo. The lightbox has "Del" (the phone's share menu, or copy link) and "Del på Facebook". The other pages have standard share tags with `img/og-default.jpg`. They contain the absolute URL `https://v2.esf1909.dk`: update it when the site moves to www.
 
-**Photos from the "ESF medlemmer" Facebook group** (251, 2019–2026) are in `photos-raw/` locally and imported into `site/img/galleri/`. All three are git-ignored and not deployed until publishing them has been approved (consent/GDPR, the photos show members including children).
+**Photos from the "ESF medlemmer" Facebook group** (251, 2019–2026) are in `photos-raw/` locally and imported into `site/img/galleri/`. All of that is git-ignored, because the photos show members including children. **Only photos whose id is listed in `photos-public.txt` are deployed** (currently 7 test photos without people). To publish more, add their ids there and deploy.
 
 ## Links
 

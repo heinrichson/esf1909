@@ -1,0 +1,10 @@
+# Gallery photos approved for the public site (one Facebook photo id per line).
+# Only these are deployed; all other photos stay local (see README, "Photo gallery").
+# 2026-12-11: 7 test photos without people (building the new range)
+10246598133873196
+3568205396681342
+10244334846652430
+10244334845292396
+3530728133762402
+3530728063762409
+10165248017131474
