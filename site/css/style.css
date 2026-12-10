@@ -74,15 +74,27 @@ main.wrap { padding-top: 2rem; padding-bottom: 4rem; }
 /* ---------- Hero (front page) ---------- */
 .hero {
   position: relative; overflow: hidden; color: #fff;
-  background:
-    radial-gradient(circle at 85% 20%, rgb(255 255 255 / .12) 0 120px, transparent 121px),
-    radial-gradient(circle at 85% 20%, transparent 0 170px, rgb(255 255 255 / .08) 171px 175px, transparent 176px),
-    radial-gradient(circle at 85% 20%, transparent 0 230px, rgb(255 255 255 / .06) 231px 235px, transparent 236px),
-    linear-gradient(135deg, var(--green-dark), var(--green) 55%, var(--green-mid));
+  background-color: var(--green-dark);
+  background-image:
+    linear-gradient(to bottom, transparent 45%, rgb(6 61 4 / .75) 85%, var(--green-dark) 100%), /* fade into our green */
+    linear-gradient(to right, rgb(6 61 4 / .85) 0%, rgb(6 61 4 / .55) 35%, transparent 65%),   /* keep the text readable */
+    url("/img/hero.jpg");
+  background-size: cover; background-position: right center;
+  min-height: clamp(340px, 42vw, 520px); display: flex; align-items: center;
+}
+.hero > .wrap { width: 100%; }
+@media (max-width: 760px) {
+  .hero {
+    background-image:
+      linear-gradient(to bottom, rgb(6 61 4 / .1) 0%, rgb(6 61 4 / .45) 50%, rgb(6 61 4 / .8) 80%, var(--green-dark) 100%),
+      linear-gradient(to right, rgb(6 61 4 / .55), transparent 80%),
+      url("/img/hero-mobile.jpg");
+    background-position: 78% center;
+  }
 }
 .hero .wrap { padding-top: clamp(2.5rem, 7vw, 4.5rem); padding-bottom: clamp(2.5rem, 7vw, 4.5rem); }
-.hero h1 { font-size: clamp(2rem, 5vw, 3.1rem); max-width: 18ch; margin-bottom: .75rem; }
-.hero p { font-size: 1.15rem; max-width: 52ch; opacity: .92; margin: 0 0 1.75rem; }
+.hero h1 { font-size: clamp(2rem, 5vw, 3.1rem); max-width: 16ch; margin-bottom: .75rem; text-shadow: 0 2px 16px rgb(0 0 0 / .35); }
+.hero p { font-size: 1.15rem; max-width: 42ch; opacity: .95; margin: 0 0 1.75rem; text-shadow: 0 1px 12px rgb(0 0 0 / .35); }
 .hero .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
 .hero .btn { background: #fff; color: var(--green-dark); }
 .hero .btn:hover { background: var(--green-pale); }
