@@ -18,16 +18,23 @@ Each event has a category with its own colour: Pistol, Riffel – seniorer, Riff
 
 ## Photo gallery
 
-Put photos in `site/img/galleri/` and list them in `site/img/galleri/galleri.json`:
+Photos are static files: `site/img/galleri/full/<id>.jpg` (max 1600 px) and `thumbs/<id>.jpg` (max 640 px), listed newest first in `site/img/galleri/galleri.json` (`id`, `dato`, `w`, `h`, `tekst` = optional caption).
 
-```json
-[
-  { "fil": "skydesportens-dag.jpg", "tekst": "Skydesportens Dag 2025" },
-  { "fil": "juleskydning.jpg", "tekst": "Juleskydning" }
-]
+To add photos, put them in a folder named `esf_YYYY-MM-DD_HHMM_<id>.jpg` and run:
+
+```sh
+python3 -I scripts/import_gallery.py <folder>
 ```
 
-Commit and push (or deploy), and `/galleri` shows them as a grid with a lightbox. Scale photos to about 2000 px wide first (max 25 MiB per file). While the list is empty, the page shows "Billederne kommer snart".
+It resizes with macOS `sips`, skips photos already imported and keeps existing captions. The gallery loads 24 photos at a time (more as you scroll) and groups them by month.
+
+**Sharing:** every photo has its own address, `/galleri/<id>`. `functions/galleri/[id].js` serves it with Open Graph/Twitter tags for that photo, so links shared on Facebook or Messenger show the photo. The lightbox has "Del" (the phone's share menu, or copy link) and "Del på Facebook". The other pages have standard share tags with `img/og-default.jpg`. They contain the absolute URL `https://v2.esf1909.dk`: update it when the site moves to www.
+
+**Photos from the "ESF medlemmer" Facebook group** (251, 2019–2026) are in `photos-raw/` locally and imported into `site/img/galleri/`. All three are git-ignored and not deployed until publishing them has been approved (consent/GDPR, the photos show members including children).
+
+## Links
+
+External links (Facebook groups, DGI, …) are listed in `LINKS` at the top of `site/js/nav.js`, each with a `group`. The footer on every page shows them grouped in columns.
 
 ## Contact form
 

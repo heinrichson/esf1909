@@ -7,3 +7,9 @@ node_modules/
 esf1909-backup-*.zip
 wget.log
 .dev.vars
+# original photos from Facebook (large; resized copies live in site/img/galleri)
+photos-raw/
+# Gallery photos from the members' Facebook group: kept local until publishing is approved (consent/GDPR)
+site/img/galleri/full/
+site/img/galleri/thumbs/
+site/img/galleri/galleri.json

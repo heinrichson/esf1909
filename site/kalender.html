@@ -4,6 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kalender – Espergærde Skytteforening</title>
+  <!-- share -->
+  <meta name="description" content="Træning, stævner og arrangementer i Espergærde Skytteforening.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Espergærde Skytteforening">
+  <meta property="og:locale" content="da_DK">
+  <meta property="og:title" content="Kalender – Espergærde Skytteforening">
+  <meta property="og:description" content="Træning, stævner og arrangementer i Espergærde Skytteforening.">
+  <meta property="og:url" content="https://v2.esf1909.dk/kalender">
+  <meta property="og:image" content="https://v2.esf1909.dk/img/og-default.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- /share -->
   <link rel="stylesheet" href="/css/style.css">
   <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@fullcalendar/core@6.1.15/locales/da.global.min.js"></script>
@@ -43,10 +56,27 @@
   </dialog>
   <script type="module" src="/js/kalender.js"></script>
   <footer class="site-footer">
-    <div class="wrap">
-      <span>© Espergærde Skytteforening · Stiftet 1909</span>
-      <span id="footer-links"></span>
-      <span>Mørdrupskolen, Espergærde · <a href="/kontakt">Kontakt</a> · <a href="/admin/">Admin</a></span>
+    <div class="wrap footer-grid">
+      <section>
+        <h3>Espergærde Skytteforening</h3>
+        <p>Stiftet 1909<br>Mørdrupskolen (kælderen)<br>Rugmarken 1, 3060 Espergærde</p>
+      </section>
+      <section>
+        <h3>Sider</h3>
+        <ul>
+          <li><a href="/">Forside</a></li>
+          <li><a href="/kalender">Kalender</a></li>
+          <li><a href="/priser">Priser</a></li>
+          <li><a href="/galleri">Galleri</a></li>
+          <li><a href="/find-os">Find os</a></li>
+          <li><a href="/kontakt">Kontakt</a></li>
+        </ul>
+      </section>
+      <div id="footer-links" class="footer-links"></div>
+    </div>
+    <div class="wrap footer-bottom">
+      <span>© Espergærde Skytteforening</span>
+      <a href="/admin/">Admin</a>
     </div>
   </footer>
   <script src="/js/nav.js" defer></script>

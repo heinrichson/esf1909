@@ -4,6 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Galleri – Espergærde Skytteforening</title>
+  <!-- share -->
+  <meta name="description" content="Billeder fra træning, stævner og arrangementer i Espergærde Skytteforening.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Espergærde Skytteforening">
+  <meta property="og:locale" content="da_DK">
+  <meta property="og:title" content="Galleri – Espergærde Skytteforening">
+  <meta property="og:description" content="Billeder fra træning, stævner og arrangementer i Espergærde Skytteforening.">
+  <meta property="og:url" content="https://v2.esf1909.dk/galleri">
+  <meta property="og:image" content="https://v2.esf1909.dk/img/og-default.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- /share -->
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
@@ -24,23 +37,48 @@
   <main class="wrap">
     <div class="page-head">
       <h1>Galleri</h1>
-      <p>Billeder fra træning, stævner og arrangementer i foreningen.</p>
+      <p>Billeder fra træning, stævner og arrangementer i foreningen. <span id="gallery-count" class="meta"></span></p>
     </div>
     <div id="gallery" class="gallery"></div>
+    <div id="gallery-more" class="gallery-more hidden"><button type="button" class="secondary">Vis flere billeder</button></div>
   </main>
   <dialog id="lightbox" class="lightbox" aria-label="Billede">
     <img alt="">
-    <p></p>
+    <div class="lb-bar">
+      <div class="lb-caption"></div>
+      <div class="lb-actions">
+        <span class="lb-status" role="status"></span>
+        <button type="button" class="lb-share small">Del</button>
+        <a class="lb-facebook btn small" target="_blank" rel="noopener">Del på Facebook</a>
+      </div>
+    </div>
     <button class="lb-btn lb-prev" type="button" aria-label="Forrige">‹</button>
     <button class="lb-btn lb-next" type="button" aria-label="Næste">›</button>
     <button class="lb-btn lb-close" type="button" aria-label="Luk">✕</button>
   </dialog>
   <script type="module" src="/js/galleri.js"></script>
   <footer class="site-footer">
-    <div class="wrap">
-      <span>© Espergærde Skytteforening · Stiftet 1909</span>
-      <span id="footer-links"></span>
-      <span>Mørdrupskolen, Espergærde · <a href="/kontakt">Kontakt</a> · <a href="/admin/">Admin</a></span>
+    <div class="wrap footer-grid">
+      <section>
+        <h3>Espergærde Skytteforening</h3>
+        <p>Stiftet 1909<br>Mørdrupskolen (kælderen)<br>Rugmarken 1, 3060 Espergærde</p>
+      </section>
+      <section>
+        <h3>Sider</h3>
+        <ul>
+          <li><a href="/">Forside</a></li>
+          <li><a href="/kalender">Kalender</a></li>
+          <li><a href="/priser">Priser</a></li>
+          <li><a href="/galleri">Galleri</a></li>
+          <li><a href="/find-os">Find os</a></li>
+          <li><a href="/kontakt">Kontakt</a></li>
+        </ul>
+      </section>
+      <div id="footer-links" class="footer-links"></div>
+    </div>
+    <div class="wrap footer-bottom">
+      <span>© Espergærde Skytteforening</span>
+      <a href="/admin/">Admin</a>
     </div>
   </footer>
   <script src="/js/nav.js" defer></script>
