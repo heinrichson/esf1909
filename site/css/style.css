@@ -1,3 +1,7 @@
+/* Roboto (variable, latin incl. æøå), self-hosted – no requests to Google. OFL licence: /fonts/OFL.txt */
+@font-face { font-family: "Roboto"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("/fonts/roboto-latin.woff2") format("woff2"); }
+@font-face { font-family: "Roboto"; font-style: italic; font-weight: 100 900; font-display: swap; src: url("/fonts/roboto-latin-italic.woff2") format("woff2"); }
+
 /* Espergærde Skytteforening: modern, simple theme */
 :root {
   --green: #0b5a08;
@@ -21,7 +25,7 @@
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
-  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family: "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
   color: var(--text);
   background: var(--bg);
   line-height: 1.6;
