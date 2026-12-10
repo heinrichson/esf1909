@@ -69,7 +69,10 @@
         <form id="event-form" class="card" style="margin-bottom:1.25rem">
           <h3 style="margin:0" id="event-form-title">Nyt arrangement</h3>
           <input type="hidden" name="id">
-          <label>Titel *<input name="title" required maxlength="200"></label>
+          <div class="row">
+            <label>Titel *<input name="title" required maxlength="200"></label>
+            <label>Kategori *<select name="category" required></select></label>
+          </div>
           <label class="check"><input type="checkbox" name="all_day"> Hele dagen</label>
           <div class="row">
             <label>Start *<input name="start" type="datetime-local" required></label>

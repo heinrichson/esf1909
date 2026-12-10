@@ -12,6 +12,10 @@ New website for Espergærde Skytteforening, hosted on Cloudflare Pages.
 
 ![Arkitektur](docs/arkitektur.svg)
 
+## Event categories
+
+Each event has a category with its own colour: Pistol, Riffel – seniorer, Riffel – juniorer, Stævne, Arrangement, Ferie / lukket. Holidays (`ferie`) show in the month view but not in the Agenda view or the front page list. Labels and colours: `site/js/categories.js`. Allowed keys: `lib/categories.js` (keep them in sync).
+
 ## Photo gallery
 
 Put photos in `site/img/galleri/` and list them in `site/img/galleri/galleri.json`:

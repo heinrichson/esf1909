@@ -43,9 +43,9 @@ export function formatEventTime(ev) {
   return ev.end ? `${day}, kl. ${t(start)}–${t(parseLocal(ev.end))}` : `${day}, kl. ${t(start)}`;
 }
 
-export function dateBox(s) {
+export function dateBox(s, color) {
   const d = parseLocal(s);
-  return el('div', { class: 'datebox' }, el('div', { class: 'd' }, String(d.getDate())), el('div', { class: 'm' }, MONTHS[d.getMonth()]));
+  return el('div', { class: 'datebox', style: color ? `--cat:${color}` : undefined }, el('div', { class: 'd' }, String(d.getDate())), el('div', { class: 'm' }, MONTHS[d.getMonth()]));
 }
 
 export function notice(node, text, ok) {

@@ -1,4 +1,5 @@
 import { el, api, formatDate, formatEventTime, notice } from './common.js';
+import { CATEGORIES, category } from './categories.js';
 
 const $ = (id) => document.getElementById(id);
 const today = () => new Date().toLocaleDateString('sv-SE'); // YYYY-MM-DD
@@ -106,6 +107,8 @@ $('news-cancel').addEventListener('click', resetNews);
 
 // ---------- Events ----------
 const eventForm = $('event-form');
+eventForm.category.replaceChildren(...Object.entries(CATEGORIES).map(([k, c]) => el('option', { value: k }, c.label)));
+eventForm.category.value = 'arrangement';
 
 // Switch the start/end inputs between date and datetime-local, keeping the date part.
 function setAllDay(allDay) {
@@ -120,6 +123,7 @@ eventForm.all_day.addEventListener('change', () => setAllDay(eventForm.all_day.c
 function resetEvent() {
   eventForm.reset();
   eventForm.id.value = '';
+  eventForm.category.value = 'arrangement';
   setAllDay(false);
   $('event-form-title').textContent = 'Nyt arrangement';
 }
@@ -129,7 +133,7 @@ async function loadEvents() {
   const items = await adminApi(url);
   $('event-list').replaceChildren(...items.map((ev) => el('tr', {},
     el('td', {}, formatEventTime(ev)),
-    el('td', {}, ev.title, ev.location ? el('div', { class: 'meta' }, ev.location) : null),
+    el('td', {}, ev.title, el('div', {}, el('span', { class: 'chip small' }, el('i', { style: `background:${category(ev.category).color}` }), category(ev.category).label), ev.location ? el('span', { class: 'meta' }, ` · ${ev.location}`) : null)),
     actionButtons(() => editEvent(ev), () => deleteEvent(ev)),
   )));
 }
@@ -138,6 +142,7 @@ $('show-past').addEventListener('change', loadEvents);
 function editEvent(ev) {
   eventForm.id.value = ev.id;
   eventForm.title.value = ev.title;
+  eventForm.category.value = ev.category || 'arrangement';
   eventForm.all_day.checked = !!ev.all_day;
   setAllDay(!!ev.all_day);
   eventForm.start.value = ev.start;
@@ -159,6 +164,7 @@ eventForm.addEventListener('submit', async (e) => {
   const id = eventForm.id.value;
   const body = {
     title: eventForm.title.value,
+    category: eventForm.category.value,
     all_day: eventForm.all_day.checked,
     start: eventForm.start.value.slice(0, 16),
     end: eventForm.end.value.slice(0, 16) || null,

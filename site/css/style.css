@@ -233,3 +233,14 @@ tr.handled td { color: var(--muted); }
 .msg-text { white-space: pre-line; }
 .toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; gap: 1rem; }
 .card form.card { box-shadow: none; background: var(--bg); }
+
+/* ---------- Event categories ---------- */
+.legend { display: flex; flex-wrap: wrap; gap: .4rem .5rem; margin-bottom: 1.25rem; }
+.chip { display: inline-flex; align-items: center; gap: .45rem; padding: .3rem .75rem; border-radius: 999px; background: var(--bg); font-size: .85rem; font-weight: 550; }
+.chip i { width: .7rem; height: .7rem; border-radius: 50%; flex: none; }
+.chip.small { padding: .1rem .55rem; font-size: .78rem; margin-top: .2rem; }
+.badge { display: inline-block; color: #fff; font-size: .75rem; font-weight: 600; padding: .2rem .65rem; border-radius: 999px; margin-bottom: .6rem; }
+.datebox { background: color-mix(in srgb, var(--cat, var(--green)) 13%, white); color: var(--cat, var(--green-dark)); }
+.cat-label { display: block; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+/* Holidays: muted, dashed look in the month view */
+#calendar .cat-ferie { --fc-event-text-color: #fff; opacity: .85; background-image: repeating-linear-gradient(135deg, transparent 0 6px, rgb(255 255 255 / .18) 6px 12px); }

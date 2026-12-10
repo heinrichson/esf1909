@@ -7,7 +7,7 @@ export async function onRequestPut({ env, request, params }) {
   const { err, values } = eventInput(await readJson(request));
   if (err) return error(400, err);
   const r = await env.DB.prepare(
-    'UPDATE events SET title = ?, description = ?, location = ?, start = ?, end = ?, all_day = ? WHERE id = ?'
+    'UPDATE events SET title = ?, description = ?, location = ?, start = ?, end = ?, all_day = ?, category = ? WHERE id = ?'
   ).bind(...values, id).run();
   return r.meta.changes ? json({ ok: true }) : error(404, 'Ikke fundet.');
 }
