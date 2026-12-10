@@ -179,7 +179,7 @@ button:disabled { opacity: .6; cursor: default; }
 .site-footer { background: var(--green-dark); color: rgb(255 255 255 / .78); font-size: .93rem; margin-top: 2rem; }
 .site-footer a { color: #fff; text-decoration: none; }
 .site-footer a:hover { text-decoration: underline; }
-.footer-grid { display: grid; grid-template-columns: 1.3fr 1fr 2fr; gap: 2rem; padding-top: 2.75rem; padding-bottom: 2rem; }
+.footer-grid { display: grid; grid-template-columns: 1.1fr 1.2fr .8fr 2fr; gap: 2rem; padding-top: 2.75rem; padding-bottom: 2rem; }
 .footer-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 2rem; }
 .site-footer h3 { color: #fff; font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; margin: 0 0 .9rem; }
 .site-footer p { margin: 0; line-height: 1.75; }
