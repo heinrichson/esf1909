@@ -77,7 +77,7 @@ main.wrap { padding-top: 2rem; padding-bottom: 4rem; }
   background-color: var(--green-dark);
   background-image:
     linear-gradient(to bottom, transparent 45%, rgb(6 61 4 / .75) 85%, var(--green-dark) 100%), /* fade into our green */
-    linear-gradient(to right, rgb(6 61 4 / .85) 0%, rgb(6 61 4 / .55) 35%, transparent 65%),   /* keep the text readable */
+    linear-gradient(to right, rgb(6 61 4 / .92) 0%, rgb(6 61 4 / .78) 30%, rgb(6 61 4 / .35) 55%, transparent 72%), /* keep the text readable */
     url("/img/hero.jpg");
   background-size: cover; background-position: right center;
   min-height: clamp(340px, 42vw, 520px); display: flex; align-items: center;
@@ -86,8 +86,8 @@ main.wrap { padding-top: 2rem; padding-bottom: 4rem; }
 @media (max-width: 760px) {
   .hero {
     background-image:
-      linear-gradient(to bottom, rgb(6 61 4 / .1) 0%, rgb(6 61 4 / .45) 50%, rgb(6 61 4 / .8) 80%, var(--green-dark) 100%),
-      linear-gradient(to right, rgb(6 61 4 / .55), transparent 80%),
+      linear-gradient(to bottom, rgb(6 61 4 / .35) 0%, rgb(6 61 4 / .6) 50%, rgb(6 61 4 / .85) 80%, var(--green-dark) 100%),
+      linear-gradient(to right, rgb(6 61 4 / .7), transparent 85%),
       url("/img/hero-mobile.jpg");
     background-position: 78% center;
   }
