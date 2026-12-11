@@ -137,8 +137,16 @@ html { scroll-padding-top: 84px; } /* anchors land below the sticky header */
 .meta { color: var(--muted); font-size: .9rem; }
 
 /* News */
-.news-item { padding: 1.25rem 0; border-top: 1px solid var(--line); }
-.news-item:first-of-type { border-top: 0; padding-top: .25rem; }
+.news-item { padding: 1.25rem 0; }
+/* Divider between posts: a line with a cartridge in the middle */
+.news-item + .news-item { padding-top: 0; }
+.news-item + .news-item::before {
+  content: ""; display: block; height: 24px; margin-bottom: 1.4rem;
+  background:
+    url("/img/patron.svg") center / 92px 23px no-repeat,
+    linear-gradient(to right, #a4ada5 0 calc(50% - 62px), transparent calc(50% - 62px) calc(50% + 62px), #a4ada5 calc(50% + 62px)) center / 100% 2px no-repeat;
+}
+.news-item:first-of-type { padding-top: .25rem; }
 .news-item h3 { font-size: 1.2rem; margin-bottom: .2rem; }
 .news-item .body { white-space: pre-line; margin-top: .6rem; overflow-wrap: anywhere; }
 .news-more { margin-top: .5rem; }
