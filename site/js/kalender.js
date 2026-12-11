@@ -3,9 +3,11 @@ import { CATEGORIES, category, hiddenInAgenda } from './categories.js';
 
 const dialog = document.getElementById('event-dialog');
 
-// Legend above the calendar
-document.getElementById('legend').replaceChildren(...Object.values(CATEGORIES).map((c) =>
-  el('span', { class: 'chip' }, el('i', { style: `background:${c.color}` }), c.label)));
+// Legend: coloured dot + name. Categories hidden in Agenda are marked so CSS can hide them there.
+const legend = document.getElementById('legend');
+const viewButtons = document.querySelectorAll('.seg [data-view]');
+legend.replaceChildren(...Object.entries(CATEGORIES).map(([key, c]) =>
+  el('span', { class: `legend-item${hiddenInAgenda.includes(key) ? ' month-only' : ''}` }, el('i', { style: `background:${c.color}` }), c.label)));
 
 function addDay(date) { // FullCalendar treats all-day end dates as exclusive; ours are inclusive
   const d = new Date(`${date}T00:00`);
@@ -19,7 +21,7 @@ let calendar;
 calendar = new FullCalendar.Calendar(document.getElementById('calendar'), {
   locale: 'da',
   initialView: viewType,
-  headerToolbar: { left: 'prev,next today', center: 'title', right: 'dayGridMonth,listMonth' },
+  headerToolbar: false, // own toolbar in kalender.html
   height: 'auto',
   eventDisplay: 'block',
   eventTimeFormat: { hour: '2-digit', minute: '2-digit' },
@@ -46,6 +48,7 @@ calendar = new FullCalendar.Calendar(document.getElementById('calendar'), {
   },
   // Month and Agenda show different categories, so refetch when the view type changes.
   datesSet({ view }) {
+    syncToolbar(view);
     if (view.type === viewType) return;
     viewType = view.type;
     calendar?.refetchEvents();
@@ -62,3 +65,15 @@ calendar = new FullCalendar.Calendar(document.getElementById('calendar'), {
   },
 });
 calendar.render();
+
+// Own toolbar: title, prev/today/next and a Måned/Agenda switch.
+function syncToolbar(view) {
+  document.getElementById('cal-title').textContent = view.title;
+  for (const b of viewButtons) b.setAttribute('aria-pressed', b.dataset.view === view.type);
+  legend.classList.toggle('agenda', view.type.startsWith('list'));
+}
+document.getElementById('cal-prev').addEventListener('click', () => calendar.prev());
+document.getElementById('cal-next').addEventListener('click', () => calendar.next());
+document.getElementById('cal-today').addEventListener('click', () => calendar.today());
+for (const b of viewButtons) b.addEventListener('click', () => calendar.changeView(b.dataset.view));
+syncToolbar(calendar.view);

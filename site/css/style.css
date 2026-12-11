@@ -229,7 +229,24 @@ button:disabled { opacity: .6; cursor: default; }
 #calendar .fc-daygrid-event .fc-event-time { white-space: nowrap; font-weight: 600; overflow: visible; margin: 0; }
 #calendar .fc-daygrid-event .fc-event-title-container,
 #calendar .fc-daygrid-event .fc-event-title { white-space: normal; overflow: visible; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
-@media (max-width: 600px) { #calendar .fc-toolbar { flex-direction: column; gap: .75rem; } }
+/* Calendar toolbar: one row on desktop, two on phones (title + arrows, then the view switch). */
+.cal-toolbar { display: grid; grid-template-columns: 1fr auto auto; grid-template-areas: "title seg nav"; align-items: center; gap: .75rem 1.25rem; margin-bottom: .9rem; }
+.cal-title { grid-area: title; margin: 0; font-size: 1.35rem; text-transform: capitalize; }
+.cal-nav { grid-area: nav; display: flex; align-items: center; gap: .3rem; }
+.cal-nav button { background: var(--green-pale); color: var(--green-dark); padding: 0; height: 2.25rem; font-weight: 600; }
+.cal-nav button:hover { background: #dcefd8; }
+.cal-nav .icon { width: 2.25rem; border-radius: 50%; font-size: 1.35rem; line-height: 1; }
+.cal-nav .pill { padding: 0 .9rem; border-radius: 999px; font-size: .88rem; }
+.seg { grid-area: seg; display: inline-flex; padding: 3px; background: #eef1ed; border-radius: 999px; }
+.seg button { background: transparent; color: var(--muted); padding: .35rem 1rem; border-radius: 999px; font-size: .88rem; font-weight: 600; }
+.seg button:hover { background: transparent; color: var(--text); }
+.seg button[aria-pressed="true"] { background: var(--surface); color: var(--green-dark); box-shadow: 0 1px 3px rgb(0 0 0 / .12); }
+@media (max-width: 600px) {
+  .cal-toolbar { grid-template-columns: 1fr auto; grid-template-areas: "title nav" "seg seg"; }
+  .seg { justify-self: stretch; }
+  .seg button { flex: 1; }
+  .cal-title { font-size: 1.2rem; }
+}
 
 dialog { border: 0; border-radius: var(--radius); padding: 1.75rem; max-width: 30rem; width: calc(100% - 2rem); box-shadow: var(--shadow-lg); }
 dialog::backdrop { background: rgb(10 20 10 / .5); backdrop-filter: blur(2px); }
@@ -284,7 +301,10 @@ tr.handled td { color: var(--muted); }
 .card form.card { box-shadow: none; background: var(--bg); }
 
 /* ---------- Event categories ---------- */
-.legend { display: flex; flex-wrap: wrap; gap: .4rem .5rem; margin-bottom: 1.25rem; }
+.legend { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin-bottom: 1rem; font-size: .8rem; color: var(--muted); }
+.legend-item { display: inline-flex; align-items: center; gap: .35rem; white-space: nowrap; }
+.legend-item i { width: .55rem; height: .55rem; border-radius: 50%; flex: none; }
+.legend.agenda .month-only { display: none; }
 .chip { display: inline-flex; align-items: center; gap: .45rem; padding: .3rem .75rem; border-radius: 999px; background: var(--bg); font-size: .85rem; font-weight: 550; }
 .chip i { width: .7rem; height: .7rem; border-radius: 50%; flex: none; }
 .chip.small { padding: .1rem .55rem; font-size: .78rem; margin-top: .2rem; }
@@ -315,3 +335,26 @@ address { font-style: normal; margin-bottom: 1.25rem; line-height: 1.7; }
 .price .amount span { font-size: 1rem; font-weight: 500; color: var(--muted); margin-left: .3rem; letter-spacing: 0; }
 .price p:last-child { margin-bottom: 0; color: var(--muted); }
 .price.featured { border: 2px solid var(--green-light); }
+
+/* Agenda (list) view: quieter day headers and tighter rows */
+#calendar .fc-list { border-radius: var(--radius-sm); overflow: hidden; }
+#calendar .fc-list-day th { text-transform: none; letter-spacing: 0; font-size: .85rem; padding: 0; }
+#calendar .fc-list-day-cushion { background: var(--bg); padding: .45rem .75rem; }
+#calendar .fc-list-day-text { color: var(--text); font-weight: 600; text-decoration: none; }
+#calendar .fc-list-day-side-text { color: var(--muted); font-weight: 500; text-decoration: none; text-transform: capitalize; }
+#calendar .fc-list-event td { padding: .6rem .75rem; border-color: var(--line); }
+#calendar .fc-list-event-time { color: var(--muted); font-size: .88rem; white-space: nowrap; width: 1%; }
+#calendar .fc-list-event-graphic { padding-left: 0; padding-right: 0; width: 1%; }
+@media (max-width: 600px) { .card:has(#calendar) { padding: 1rem; } }
+
+/* Month view on phones: timed events as small coloured time labels (tap for details),
+   all-day events on one line, shortened. */
+@media (max-width: 600px) {
+  #calendar .fc-daygrid-day-frame { min-height: 3.6rem; }
+  #calendar .fc-daygrid-day-number { font-size: .8rem; padding: 2px 4px; }
+  #calendar .fc-col-header-cell-cushion { font-size: .72rem; }
+  #calendar .fc-daygrid-event { font-size: .7rem; margin-top: 2px; }
+  #calendar .fc-daygrid-event:has(.fc-event-time) .fc-event-title-container { display: none; }
+  #calendar .fc-daygrid-event .fc-event-time { font-weight: 600; }
+  #calendar .fc-daygrid-event .fc-event-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; hyphens: none; }
+}

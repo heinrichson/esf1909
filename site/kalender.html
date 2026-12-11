@@ -43,6 +43,18 @@
       <p>Træning, stævner og arrangementer. Klik på et arrangement for at se detaljer.</p>
     </div>
     <section class="card">
+      <div class="cal-toolbar">
+        <h2 id="cal-title" class="cal-title" aria-live="polite"></h2>
+        <div class="cal-nav">
+          <button type="button" id="cal-prev" class="icon" aria-label="Forrige måned">‹</button>
+          <button type="button" id="cal-today" class="pill">I dag</button>
+          <button type="button" id="cal-next" class="icon" aria-label="Næste måned">›</button>
+        </div>
+        <div class="seg" role="group" aria-label="Visning">
+          <button type="button" data-view="dayGridMonth">Måned</button>
+          <button type="button" data-view="listMonth">Agenda</button>
+        </div>
+      </div>
       <div id="legend" class="legend" aria-label="Kategorier"></div>
       <div id="calendar"></div>
     </section>
