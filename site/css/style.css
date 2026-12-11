@@ -107,7 +107,8 @@ main.wrap { padding-top: 2rem; padding-bottom: 4rem; }
 /* ---------- Layout & cards ---------- */
 .grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
 .stack { display: grid; gap: 1.5rem; }
-@media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+/* On phones: training times and upcoming events first, news below. */
+@media (max-width: 860px) { .grid { grid-template-columns: 1fr; } .grid > aside { order: -1; } }
 
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem; box-shadow: var(--shadow); }
 .card > h2:first-child, .section-title {
