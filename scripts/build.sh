@@ -5,7 +5,7 @@
 set -e
 cd "$(dirname "$0")/.."
 rm -rf dist && mkdir -p dist
-rsync -a --exclude 'img/galleri/full' --exclude 'img/galleri/thumbs' --exclude 'img/galleri/galleri.json' site functions lib migrations wrangler.jsonc dist/
+rsync -a --exclude 'img/galleri/' site functions lib migrations wrangler.jsonc dist/
 mkdir -p dist/site/img/galleri/full dist/site/img/galleri/thumbs
 python3 -I - <<'PY'
 import json, shutil

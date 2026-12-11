@@ -34,7 +34,7 @@ It resizes with macOS `sips`, skips photos already imported and keeps existing c
 
 ## Links
 
-External links (Facebook groups, DGI, …) are listed in `LINKS` at the top of `site/js/nav.js`, each with a `group`. The footer on every page shows them grouped in columns.
+The footer on every page is built by `site/js/nav.js` from the constants at its top: `ADDRESS`, `CONTACT` (the club's contact person) and `LINKS` (Facebook groups, DGI, …, each with a `group`, shown grouped in columns). Edit them there, not in the HTML pages.
 
 ## Contact form
 
