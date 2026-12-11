@@ -106,9 +106,24 @@ main.wrap { padding-top: 2rem; padding-bottom: 4rem; }
 
 /* ---------- Layout & cards ---------- */
 .grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
-.stack { display: grid; gap: 1.5rem; }
-/* On phones: training times and upcoming events first, news below. */
-@media (max-width: 860px) { .grid { grid-template-columns: 1fr; } .grid > aside { order: -1; } }
+.stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+/* Front-page shortcuts (phones only) */
+.quicknav { display: none; }
+html { scroll-padding-top: 84px; } /* anchors land below the sticky header */
+
+/* On phones: shortcuts under the hero, training times and upcoming events first,
+   events as a swipeable row so the news isn't pushed far down. */
+@media (max-width: 860px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .grid > aside { order: -1; }
+  .quicknav { display: flex; gap: .5rem; overflow-x: auto; scrollbar-width: none; padding-top: 1rem; padding-bottom: .25rem; margin-bottom: -.5rem; }
+  .quicknav a { flex: none; padding: .45rem .9rem; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); color: var(--green-dark); font-weight: 600; font-size: .9rem; text-decoration: none; }
+  #events { display: flex; gap: .75rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+            margin: 0 -1.5rem; padding: .1rem 1.5rem .75rem; scroll-padding-inline: 1.5rem; }
+  #events::-webkit-scrollbar, .quicknav::-webkit-scrollbar { display: none; }
+  #events .event, #events .event:first-child { flex: 0 0 80%; scroll-snap-align: start; padding: .85rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--bg); }
+  #events > p { margin: 0; }
+}
 
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem; box-shadow: var(--shadow); }
 .card > h2:first-child, .section-title {
